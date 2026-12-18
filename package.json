@@ -1,0 +1,17 @@
+{
+  "name": "algeria-public-administrative-division-api",
+  "version": "1.0.0",
+  "description": "Girly interactive search engine and clickable map for Algeria's 69 wilayas, 550 dairas and 1541 communes - React + TypeScript frontend, Express + TypeScript backend, no database.",
+  "private": true,
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "install:all": "npm install",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev": "npm run dev --workspace backend & npm run dev --workspace frontend",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "start": "npm run start --workspace backend",
+    "typecheck": "npm run typecheck --workspace backend && npm run typecheck --workspace frontend"
+  },
+  "license": "MIT"
+}

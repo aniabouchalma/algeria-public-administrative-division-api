@@ -1,18 +1,25 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# dependencies are installed by npm, never committed
+node_modules/
 
-# Other files and folders
-.settings/
+# build output
+dist/
+build/
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# PWA icons are drawn at build time by frontend/scripts/gen-icons.mjs (zero dependencies)
+frontend/public/icons/*.png
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# local env files (frontend/.env.production is committed on purpose: it holds the public API URL)
+.env
+.env.local
+.env.*.local
+
+# logs
+*.log
+npm-debug.log*
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# deployment caches
+.vercel
