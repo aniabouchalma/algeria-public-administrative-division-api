@@ -1,0 +1,39 @@
+{
+  "name": "girly-wilaya-search-backend",
+  "version": "1.0.0",
+  "description": "Express + TypeScript REST API for Algeria's administrative divisions: 69 wilayas, 550 dairas and 1541 communes, with a smart search engine. No database required - data is served from typed modules.",
+  "private": true,
+  "main": "dist/src/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "algeria",
+    "wilayas",
+    "dairas",
+    "communes",
+    "express",
+    "typescript",
+    "api",
+    "search-engine",
+    "dz"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
