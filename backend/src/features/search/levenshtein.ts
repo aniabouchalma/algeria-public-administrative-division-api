@@ -1,5 +1,5 @@
 /**
- * Levenshtein distance used for forgiving ("fuzzy") matching
+ * Tiny Levenshtein distance used for forgiving ("fuzzy") matching
  * in the search engine. Early-exits once the cap is exceeded.
  */
 export function levenshtein(a: string, b: string, max = 3): number {

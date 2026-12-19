@@ -32,7 +32,8 @@ wilayasRouter.get('/:id', (req: Request, res: Response, next: NextFunction) => {
     if (id === null) return res.status(400).json({ error: 'Wilaya code must be a positive integer (1-69).' });
     const detail = wilayaDetail(id);
     if (!detail) return res.status(404).json({ error: `Wilaya ${id} not found / Wilaya ${id} introuvable` });
-    res.json(detail);
+    const { _embedded, ...body } = detail as typeof detail & { _embedded?: unknown };
+    res.json(body);
   } catch (err) { next(err); }
 });
 

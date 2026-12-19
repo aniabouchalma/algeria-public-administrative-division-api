@@ -63,7 +63,7 @@ landingRouter.get('/', (_req: Request, res: Response) => {
     <table>
       <tr><td>GET /api</td><td>JSON index of every endpoint</td></tr>
       <tr><td>GET /api/stats</td><td>Global counters and reform history</td></tr>
-      <tr><td>GET /api/search</td><td>The search engine (q, type, limit, grouped)</td></tr>
+      <tr><td>GET /api/search?q=</td><td>The search engine (q, type, limit, grouped)</td></tr>
       <tr><td>GET /api/wilayas</td><td>List wilayas (q, id, sort, limit, offset)</td></tr>
       <tr><td>GET /api/wilayas/:id</td><td>Full wilaya profile with its dairas</td></tr>
       <tr><td>GET /api/wilayas/:id/dairas</td><td>Dairas of a wilaya</td></tr>

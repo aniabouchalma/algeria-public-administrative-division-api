@@ -8,6 +8,7 @@ import {
   dairaById,
   communesByDaira,
   wilayaById,
+  wilayaSummary,
   applyPage,
   pagination,
 } from '../../core/repository';
