@@ -2,6 +2,7 @@
  * Express application assembly: every feature owns its router,
  * and this file only wires them together (feature-based structure).
  */
+import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
 import { requestLogger, notFound, errorHandler } from './middleware/common';
@@ -32,6 +33,16 @@ export function createApp() {
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', service: 'wilaya-search-api', time: new Date().toISOString() });
   });
+
+  // Self-hosting mode: when SERVE_DIST points at a built frontend,
+  // one process serves the whole site (API + SPA) from a single origin.
+  const distDir = process.env.SERVE_DIST;
+  if (distDir) {
+    app.use(express.static(path.resolve(distDir)));
+    app.get(/^(?!\/api\/).*/, (_req, res) => {
+      res.sendFile(path.resolve(distDir, 'index.html'));
+    });
+  }
 
   app.use(notFound);
   app.use(errorHandler);
