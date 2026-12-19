@@ -74,6 +74,22 @@ The apps are deliberately ordinary:
   $uri /index.html;` — Netlify: a `_redirects` file with `/* /index.html 200`).
 - **No database step**: there is none, on any platform. The dataset ships in the code.
 
+## One process for everything (single-origin self-hosting)
+
+The Express app can also serve the built frontend directly, so the whole site (API + SPA + PWA)
+runs as one process on one origin — no CORS, no second project, ideal for a VPS or Docker:
+
+```bash
+npm run build                      # compiles backend/dist and frontend/dist
+cd backend
+SERVE_DIST=../frontend/dist PORT=4000 npm start
+```
+
+Set `SERVE_DIST` to the built frontend folder and Express serves its static files first and
+falls back to `index.html` for client-side routes (`/wilaya/16`, `/docs/api`...), while every
+`/api/*` path keeps hitting the API. The frontend needs no `VITE_API_URL` in this mode: an
+empty base makes the app call same-origin relative URLs, exactly like the dev server.
+
 ## Updating the deployed apps
 
 - Any push to the default branch redeploys both projects (Vercel watches the repo).

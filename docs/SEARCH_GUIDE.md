@@ -34,7 +34,8 @@ results are sorted by score. The formula, in the open:
 
 A type bonus is added on top: **+12** for wilayas, **+6** for dairas, **+0** for communes.
 That is why `oran` ranks the wilaya Oran first, then its daira Oran, then the commune Oran,
-and then communes whose name merely contains "oran".
+and then communes whose name merely contains "oran" (like Bordj El Kiffan? no — only true
+substring matches appear).
 
 ## Normalization, the secret sauce
 
